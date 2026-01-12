@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лучшие рецепты | Кулинарный блог</title>
+    <!-- Подключение Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Подключение Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Подключение CSS файлов -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <!-- Шапка сайта с навигацией -->
+    <header>
+        <div class="container">
+            <nav>
+                <!-- Логотип сайта -->
+                <a href="#" class="logo" data-page="home">
+                    <i class="fas fa-utensils"></i>
+                    <span>Лучшие рецепты</span>
+                </a>
+                
+                <!-- Навигационные ссылки -->
+                <div class="nav-links">
+                    <a href="#" data-page="home" class="active">Главная</a>
+                    <a href="#" data-page="create">Добавить рецепт</a>
+                    <a href="#" data-page="about">О блоге</a>
+                </div>
+                
+                <!-- Кнопка мобильного меню (видна только на мобильных устройствах) -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Основное содержимое страницы -->
+    <main class="container">
+        <!-- Страница главная (по умолчанию) -->
+        <section id="home-page" class="page">
+            <div class="page-header">
+                <h1>Лучшие рецепты</h1>
+                <p>Делитесь своими любимыми рецептами и открывайте новые кулинарные шедевры</p>
+            </div>
+            
+            <!-- Контейнер для карточек рецептов -->
+            <div class="recipes-container" id="recipes-container">
+                <!-- Рецепты будут загружаться динамически с помощью JavaScript -->
+            </div>
+            
+            <!-- Состояние пустого списка (показывается, когда нет рецептов) -->
+            <div class="empty-state" id="empty-state">
+                <i class="fas fa-utensil-spoon"></i>
+                <h3>Рецептов пока нет</h3>
+                <p>Будьте первым, кто добавит свой рецепт!</p>
+                <button class="btn btn-primary mt-2" data-page="create">
+                    <i class="fas fa-plus"></i> Добавить рецепт
+                </button>
+            </div>
+        </section>
+        
+        <!-- Страница создания/редактирования рецепта -->
+        <section id="create-page" class="page" style="display: none;">
+            <div class="page-header">
+                <h1 id="form-title">Добавить новый рецепт</h1>
+                <p>Поделитесь своим кулинарным шедевром с сообществом</p>
+            </div>
+            
+            <!-- Контейнер формы -->
+            <div class="form-container">
+                <form id="recipe-form">
+                    <!-- Скрытое поле для ID рецепта (используется при редактировании) -->
+                    <input type="hidden" id="recipe-id">
+                    
+                    <!-- Поле для названия рецепта -->
+                    <div class="form-group">
+                        <label for="recipe-title" class="form-label">Название рецепта</label>
+                        <input type="text" id="recipe-title" class="form-input" placeholder="Например: Паста Карбонара">
+                        <div class="error-message" id="title-error">Название рецепта обязательно для заполнения</div>
+                    </div>
+                    
+                    <!-- Поле для имени автора -->
+                    <div class="form-group">
+                        <label for="recipe-author" class="form-label">Автор</label>
+                        <input type="text" id="recipe-author" class="form-input" placeholder="Ваше имя">
+                        <div class="error-message" id="author-error">Имя автора обязательно для заполнения</div>
+                    </div>
+                    
+                    <!-- Выпадающий список для категории -->
+                    <div class="form-group">
+                        <label for="recipe-category" class="form-label">Категория</label>
+                        <select id="recipe-category" class="form-input">
+                            <option value="">Выберите категорию</option>
+                            <option value="Завтрак">Завтрак</option>
+                            <option value="Обед">Обед</option>
+                            <option value="Ужин">Ужин</option>
+                            <option value="Десерт">Десерт</option>
+                            <option value="Выпечка">Выпечка</option>
+                            <option value="Напитки">Напитки</option>
+                        </select>
+                        <div class="error-message" id="category-error">Выберите категорию рецепта</div>
+                    </div>
+                    
+                    <!-- Поле для времени приготовления -->
+                    <div class="form-group">
+                        <label for="recipe-time" class="form-label">Время приготовления (минут)</label>
+                        <input type="number" id="recipe-time" class="form-input" placeholder="Например: 45">
+                        <div class="error-message" id="time-error">Укажите время приготовления</div>
+                    </div>
+                    
+                    <!-- Поле для краткого описания -->
+                    <div class="form-group">
+                        <label for="recipe-description" class="form-label">Краткое описание</label>
+                        <input type="text" id="recipe-description" class="form-input" placeholder="Краткое описание рецепта">
+                        <div class="error-message" id="description-error">Описание обязательно для заполнения</div>
+                    </div>
+                    
+                    <!-- Текстовое поле для полного рецепта -->
+                    <div class="form-group">
+                        <label for="recipe-content" class="form-label">Рецепт (ингредиенты и инструкция)</label>
+                        <textarea id="recipe-content" class="form-textarea" placeholder="Опишите ингредиенты и пошаговую инструкцию приготовления"></textarea>
+                        <div class="error-message" id="content-error">Рецепт не может быть пустым</div>
+                    </div>
+                    
+                    <!-- Кнопки формы -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Сохранить рецепт
+                        </button>
+                        <button type="button" class="btn btn-outline" data-page="home">
+                            <i class="fas fa-times"></i> Отмена
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Секция предпросмотра -->
+                <div class="preview-section">
+                    <h3 class="preview-title">
+                        <i class="fas fa-eye"></i> Предпросмотр
+                    </h3>
+                    <div class="preview-content" id="preview-content">
+                        <p>Заполните форму, чтобы увидеть предпросмотр рецепта</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Страница детального просмотра рецепта -->
+        <section id="detail-page" class="page" style="display: none;">
+            <div class="page-header">
+                <!-- Кнопка возврата на главную -->
+                <button class="btn btn-outline" data-page="home">
+                    <i class="fas fa-arrow-left"></i> Назад к рецептам
+                </button>
+            </div>
+            
+            <!-- Контейнер для детальной информации о рецепте -->
+            <div class="recipe-detail" id="recipe-detail">
+                <!-- Детали рецепта будут загружаться динамически -->
+            </div>
+        </section>
+        
+        <!-- Страница "О блоге" -->
+        <section id="about-page" class="page" style="display: none;">
+            <div class="page-header">
+                <h1>О блоге "Лучшие рецепты"</h1>
+                <p>Платформа для любителей кулинарии</p>
+            </div>
+            
+            <div class="form-container">
+                <h2>Добро пожаловать в наш кулинарный блог!</h2>
+                <p>Этот блог создан для всех, кто любит готовить и открывать новые вкусы. Здесь вы можете:</p>
+                <!-- Список возможностей блога -->
+                <ul style="padding-left: 1.5rem; margin: 1rem 0;">
+                    <li>Делиться своими любимыми рецептами</li>
+                    <li>Открывать для себя новые кулинарные идеи</li>
+                    <li>Сохранять понравившиеся рецепты</li>
+                    <li>Редактировать и улучшать свои рецепты</li>
+                </ul>
+                <p>Все рецепты хранятся в вашем браузере, поэтому ваши данные будут сохранены даже после закрытия страницы.</p>
+                <p>Приятного кулинарного творчества!</p>
+                
+                <!-- Кнопка для перехода к созданию рецепта -->
+                <div class="mt-3">
+                    <button class="btn btn-primary" data-page="create">
+                        <i class="fas fa-plus"></i> Добавить свой рецепт
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Модальное окно подтверждения удаления -->
+    <div class="modal" id="delete-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Удаление рецепта</h3>
+                <!-- Кнопка закрытия модального окна -->
+                <button class="modal-close" id="close-modal">&times;</button>
+            </div>
+            <p>Вы уверены, что хотите удалить этот рецепт? Это действие нельзя отменить.</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="cancel-delete">Отмена</button>
+                <button class="btn btn-danger" id="confirm-delete">Удалить</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Подвал сайта -->
+    <footer>
+        <div class="container">
+            <p>© 2023 Блог "Лучшие рецепты". Все права защищены.</p>
+            <p>Создано с <i class="fas fa-heart" style="color: var(--primary);"></i> для любителей кулинарии</p>
+        </div>
+    </footer>
+    
+    <!-- Подключение главного JavaScript файла как модуля ES6 -->
+    <script type="module" src="scripts/app.js"></script>
+</body>
+</html>
